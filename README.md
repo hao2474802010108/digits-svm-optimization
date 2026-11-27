@@ -32,9 +32,21 @@ Mỗi lần fit dùng một `Pipeline(StandardScaler, SVC)`. Chọn cấu hình 
 
 ## Kết quả chính
 
-<!-- RESULTS_START -->
-Số liệu và biểu đồ sẽ được cập nhật từ thực nghiệm.
-<!-- RESULTS_END -->
+| Phương pháp | Khả thi qua CV | Accuracy CV | Accuracy kiểm thử | Macro F1 kiểm thử | Vector hỗ trợ khi fit lại | Thời gian đánh giá CV |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline mặc định | 1/1 | 98,12% | 97,50% | 97,48% | 746 / 1.437 (51,91%) | 0,53 s |
+| Grid Search | 16/40 | 98,19% | 98,06% | 98,04% | 665 / 1.437 (46,28%) | 32,32 s |
+| Random Search, seed 42 | 20/40 | **98,33%** | **98,06%** | **98,04%** | **580 / 1.437 (40,36%)** | 29,94 s |
+
+**Chọn Random Search, lượt 27** với `C=4.578658`, `gamma=0.004760159` và `class_weight="balanced"`. Cấu hình đạt accuracy CV cao nhất trong các phương pháp chính và có tỷ lệ vector hỗ trợ tối đa qua 5 fold là **45,65%**, dưới ngưỡng 65%.
+
+Sau khi chốt cấu hình, Random Search phân loại đúng **353/360** mẫu giữ lại, tăng **0,56 điểm phần trăm** so với baseline và giảm **166 vector hỗ trợ**. Grid Search cũng đúng 353/360 mẫu. Điểm CV tốt nhất của Random Search qua ba seed là **98,24% ± 0,09 điểm phần trăm** (trung bình ± độ lệch chuẩn quần thể).
+
+![Độ chính xác CV tốt nhất trong các lượt khả thi theo ngân sách tìm kiếm](figures/convergence.png)
+
+![Accuracy CV và tỷ lệ vector hỗ trợ lớn nhất qua các fold](figures/tradeoff.png)
+
+[Ma trận nhầm lẫn kiểm thử](figures/confusion_matrix.png) · [Tóm tắt thực nghiệm JSON](results/summary.json) · [Lịch sử 161 lượt thử CSV](results/trials.csv) · [Dự đoán trên 360 mẫu giữ lại](results/test_predictions.csv)
 
 ## Cách chạy
 
@@ -75,12 +87,12 @@ Trên macOS/Linux, dùng `.venv/bin/python` cho hai lệnh cuối. Các lệnh t
 | 4 | Phân tích độ ổn định, thời gian, bảng và đồ thị. |
 | 5 | Chốt cấu hình, rà soát báo cáo, chuẩn bị demo và bảo vệ. |
 
-Quy trình: nạp Digits → chia tập phân tầng → chạy CV cho từng cấu hình → kiểm tra ràng buộc → chọn cấu hình → fit lại → đánh giá holdout.
+Quy trình bắt đầu bằng nạp Digits và chia tập phân tầng, sau đó chạy CV, kiểm tra ràng buộc, chọn cấu hình, fit lại và đánh giá holdout.
 
 ## Nộp và bảo vệ
 
 - Khi đưa repo lên GitHub, có thể dùng tên `digits-svm-optimization`, mô tả tiếng Anh `Constrained hyperparameter search for an RBF SVM on handwritten digits` và 5 topics `optimization`, `svm`, `hyperparameter-tuning`, `scikit-learn`, `digits-classification`.
-- Bổ sung URL GitHub công khai vào báo cáo và tài liệu bảo vệ trước khi nộp trên LMS. Git trong bản nguồn ghi các mốc tạo sản phẩm trong phiên làm việc này. Các checkpoint theo lịch học được đối chiếu với giảng viên.
+- Bổ sung URL GitHub công khai vào báo cáo và tài liệu bảo vệ trước khi nộp trên LMS. Git trong bản nguồn ghi các mốc tạo sản phẩm trong phiên làm việc này. Đối chiếu yêu cầu checkpoint với lịch lớp.
 - Demo trong 5–7 phút. Dành khoảng 1 phút giới thiệu `x`, mục tiêu và giới hạn 65%; 1 phút giải thích chia dữ liệu và cách chạy; 2 phút đọc đồ thị best-so-far và đồ thị đánh đổi; 1–2 phút trình bày cấu hình được chọn, điểm giữ lại và giới hạn của kết luận. Dùng kết quả đã lưu để minh họa khi chương trình đang chạy.
 
 ## Công cụ hỗ trợ

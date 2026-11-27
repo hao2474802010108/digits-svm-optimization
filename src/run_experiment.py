@@ -19,6 +19,8 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from threadpoolctl import threadpool_limits
 
+from plot_results import make_figures
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SPLIT_SEED = 42
@@ -133,7 +135,7 @@ def counts(labels):
 
 def write_csv(path, records):
     with path.open("w", newline="", encoding="utf-8") as output:
-        writer = csv.DictWriter(output, fieldnames=records[0].keys())
+        writer = csv.DictWriter(output, fieldnames=records[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(records)
 
@@ -246,9 +248,12 @@ def run_experiment():
          **{method: values[i].item() for method, values in predictions.items()}}
         for i, row in enumerate(test)
     ])
-    (results / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    (results / "summary.json").write_text(
+        json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
     print(f"Selected: {selected_method}. Test accuracy: {test_results['selected']['accuracy']:.4%}", flush=True)
 
 
 if __name__ == "__main__":
     run_experiment()
+    make_figures()

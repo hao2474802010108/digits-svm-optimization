@@ -1,0 +1,917 @@
+{
+  "design": {
+    "objective": "maximize mean stratified 5-fold development CV accuracy",
+    "support_limit": 0.65,
+    "constraint": "maximum support-vector fraction across CV folds, then recheck on full development set",
+    "support_ratio_definition": "number of distinct support vectors / training examples for the same fit",
+    "tie_break": [
+      "higher mean CV accuracy",
+      "lower mean support ratio",
+      "earlier trial",
+      "method order baseline, grid, random"
+    ],
+    "split_seed": 42,
+    "test_fraction": 0.2,
+    "cv_folds": 5,
+    "cv_seed": 42,
+    "random_seeds": [
+      42,
+      7,
+      2026
+    ],
+    "primary_random_seed": 42,
+    "budget_per_search": 40,
+    "C_bounds": [
+      0.1,
+      100.0
+    ],
+    "gamma_bounds": [
+      0.0001,
+      0.1
+    ],
+    "class_weight_choices": [
+      null,
+      "balanced"
+    ],
+    "grid_C": [
+      0.1,
+      0.5623413251903491,
+      3.1622776601683795,
+      17.78279410038923,
+      100.0
+    ],
+    "grid_gamma": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "fold_dev_sizes": [
+      {
+        "train": 1149,
+        "validation": 288
+      },
+      {
+        "train": 1149,
+        "validation": 288
+      },
+      {
+        "train": 1150,
+        "validation": 287
+      },
+      {
+        "train": 1150,
+        "validation": 287
+      },
+      {
+        "train": 1150,
+        "validation": 287
+      }
+    ]
+  },
+  "dataset": {
+    "name": "scikit-learn Digits",
+    "loader": "sklearn.datasets.load_digits",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+    "source_collection": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+    "samples": 1797,
+    "features": 64,
+    "image_shape": [
+      8,
+      8
+    ],
+    "dev_samples": 1437,
+    "test_samples": 360,
+    "class_counts": {
+      "0": 178,
+      "1": 182,
+      "2": 177,
+      "3": 183,
+      "4": 181,
+      "5": 182,
+      "6": 181,
+      "7": 179,
+      "8": 174,
+      "9": 180
+    },
+    "dev_class_counts": {
+      "0": 142,
+      "1": 146,
+      "2": 142,
+      "3": 146,
+      "4": 145,
+      "5": 145,
+      "6": 145,
+      "7": 143,
+      "8": 139,
+      "9": 144
+    },
+    "test_class_counts": {
+      "0": 36,
+      "1": 36,
+      "2": 35,
+      "3": 37,
+      "4": 36,
+      "5": 37,
+      "6": 36,
+      "7": 36,
+      "8": 35,
+      "9": 36
+    }
+  },
+  "environment": {
+    "python": "3.13.15",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.8.0",
+    "matplotlib": "3.11.2",
+    "os": "Windows 11",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "threadpool_limit": 1
+  },
+  "methods": {
+    "baseline": {
+      "trial_count": 1,
+      "feasible_count": 1,
+      "search_seconds": 0.5342712999990908,
+      "winner": {
+        "method": "baseline",
+        "seed": null,
+        "trial": 1,
+        "C": 1.0,
+        "gamma": "scale",
+        "class_weight": null,
+        "cv_accuracy_mean": 0.9812112853271391,
+        "cv_accuracy_std": 0.006067442391772678,
+        "support_ratio_mean": 0.5617600181632421,
+        "support_ratio_max": 0.568695652173913,
+        "cv_feasible": true,
+        "fit_seconds": 0.36356749999686144,
+        "evaluation_seconds": 0.5342579999996815,
+        "fold_1_accuracy": 0.9861111111111112,
+        "fold_2_accuracy": 0.9756944444444444,
+        "fold_3_accuracy": 0.9860627177700348,
+        "fold_4_accuracy": 0.9721254355400697,
+        "fold_5_accuracy": 0.9860627177700348,
+        "fold_1_support_ratio": 0.556135770234987,
+        "fold_2_support_ratio": 0.5639686684073107,
+        "fold_3_support_ratio": 0.568695652173913,
+        "fold_4_support_ratio": 0.5556521739130434,
+        "fold_5_support_ratio": 0.5643478260869565
+      },
+      "refit_attempts": [
+        {
+          "trial": 1,
+          "support_ratio": 0.5191370911621433,
+          "feasible": true,
+          "fit_seconds": 0.09252939999896626
+        }
+      ]
+    },
+    "grid": {
+      "trial_count": 40,
+      "feasible_count": 16,
+      "search_seconds": 32.319761099999596,
+      "winner": {
+        "method": "grid",
+        "seed": null,
+        "trial": 21,
+        "C": 3.1622776601683795,
+        "gamma": 0.01,
+        "class_weight": null,
+        "cv_accuracy_mean": 0.9819081494386372,
+        "cv_accuracy_std": 0.004055621842642224,
+        "support_ratio_mean": 0.495126802134181,
+        "support_ratio_max": 0.5060869565217392,
+        "cv_feasible": true,
+        "fit_seconds": 0.2961456000011822,
+        "evaluation_seconds": 0.4615637000006245,
+        "fold_1_accuracy": 0.9826388888888888,
+        "fold_2_accuracy": 0.9791666666666666,
+        "fold_3_accuracy": 0.9860627177700348,
+        "fold_4_accuracy": 0.975609756097561,
+        "fold_5_accuracy": 0.9860627177700348,
+        "fold_1_support_ratio": 0.4830287206266319,
+        "fold_2_support_ratio": 0.4960835509138381,
+        "fold_3_support_ratio": 0.5060869565217392,
+        "fold_4_support_ratio": 0.48695652173913045,
+        "fold_5_support_ratio": 0.5034782608695653
+      },
+      "refit_attempts": [
+        {
+          "trial": 21,
+          "support_ratio": 0.4627696590118302,
+          "feasible": true,
+          "fit_seconds": 0.06465889999890351
+        }
+      ]
+    },
+    "random": {
+      "trial_count": 40,
+      "feasible_count": 20,
+      "search_seconds": 29.935210600000573,
+      "winner": {
+        "method": "random",
+        "seed": 42,
+        "trial": 27,
+        "C": 4.578657964048661,
+        "gamma": 0.004760159250588598,
+        "class_weight": "balanced",
+        "cv_accuracy_mean": 0.9832946186604723,
+        "cv_accuracy_std": 0.004076707443579483,
+        "support_ratio_mean": 0.4507659590570251,
+        "support_ratio_max": 0.45652173913043476,
+        "cv_feasible": true,
+        "fit_seconds": 0.30560630000036326,
+        "evaluation_seconds": 0.49821200000042154,
+        "fold_1_accuracy": 0.9861111111111112,
+        "fold_2_accuracy": 0.9861111111111112,
+        "fold_3_accuracy": 0.9825783972125436,
+        "fold_4_accuracy": 0.975609756097561,
+        "fold_5_accuracy": 0.9860627177700348,
+        "fold_1_support_ratio": 0.44995648389904264,
+        "fold_2_support_ratio": 0.45430809399477806,
+        "fold_3_support_ratio": 0.45652173913043476,
+        "fold_4_support_ratio": 0.44173913043478263,
+        "fold_5_support_ratio": 0.45130434782608697
+      },
+      "refit_attempts": [
+        {
+          "trial": 27,
+          "support_ratio": 0.4036186499652053,
+          "feasible": true,
+          "fit_seconds": 0.07135089999974298
+        }
+      ]
+    }
+  },
+  "sensitivity": [
+    {
+      "trial_count": 40,
+      "feasible_count": 20,
+      "search_seconds": 29.935210600000573,
+      "winner": {
+        "method": "random",
+        "seed": 42,
+        "trial": 27,
+        "C": 4.578657964048661,
+        "gamma": 0.004760159250588598,
+        "class_weight": "balanced",
+        "cv_accuracy_mean": 0.9832946186604723,
+        "cv_accuracy_std": 0.004076707443579483,
+        "support_ratio_mean": 0.4507659590570251,
+        "support_ratio_max": 0.45652173913043476,
+        "cv_feasible": true,
+        "fit_seconds": 0.30560630000036326,
+        "evaluation_seconds": 0.49821200000042154,
+        "fold_1_accuracy": 0.9861111111111112,
+        "fold_2_accuracy": 0.9861111111111112,
+        "fold_3_accuracy": 0.9825783972125436,
+        "fold_4_accuracy": 0.975609756097561,
+        "fold_5_accuracy": 0.9860627177700348,
+        "fold_1_support_ratio": 0.44995648389904264,
+        "fold_2_support_ratio": 0.45430809399477806,
+        "fold_3_support_ratio": 0.45652173913043476,
+        "fold_4_support_ratio": 0.44173913043478263,
+        "fold_5_support_ratio": 0.45130434782608697
+      },
+      "refit_attempts": [
+        {
+          "trial": 27,
+          "support_ratio": 0.4036186499652053,
+          "feasible": true,
+          "fit_seconds": 0.07135089999974298
+        }
+      ]
+    },
+    {
+      "trial_count": 40,
+      "feasible_count": 15,
+      "search_seconds": 16.383771900000283,
+      "winner": {
+        "method": "random",
+        "seed": 7,
+        "trial": 12,
+        "C": 7.721092643396462,
+        "gamma": 0.0034862051474582496,
+        "class_weight": "balanced",
+        "cv_accuracy_mean": 0.9812064459930314,
+        "cv_accuracy_std": 0.005227195485331602,
+        "support_ratio_mean": 0.4271063684867749,
+        "support_ratio_max": 0.4339130434782609,
+        "cv_feasible": true,
+        "fit_seconds": 0.0839334999982384,
+        "evaluation_seconds": 0.13397400000030757,
+        "fold_1_accuracy": 0.9826388888888888,
+        "fold_2_accuracy": 0.9861111111111112,
+        "fold_3_accuracy": 0.9790940766550522,
+        "fold_4_accuracy": 0.9721254355400697,
+        "fold_5_accuracy": 0.9860627177700348,
+        "fold_1_support_ratio": 0.43255004351610093,
+        "fold_2_support_ratio": 0.4290687554395126,
+        "fold_3_support_ratio": 0.4339130434782609,
+        "fold_4_support_ratio": 0.4182608695652174,
+        "fold_5_support_ratio": 0.4217391304347826
+      },
+      "refit_attempts": [
+        {
+          "trial": 12,
+          "support_ratio": 0.3778705636743215,
+          "feasible": true,
+          "fit_seconds": 0.055279099999097525
+        }
+      ]
+    },
+    {
+      "trial_count": 40,
+      "feasible_count": 23,
+      "search_seconds": 11.460103899999012,
+      "winner": {
+        "method": "random",
+        "seed": 2026,
+        "trial": 19,
+        "C": 3.015303063572542,
+        "gamma": 0.005496488948098318,
+        "class_weight": "balanced",
+        "cv_accuracy_mean": 0.9826001742160277,
+        "cv_accuracy_std": 0.004927658935466092,
+        "support_ratio_mean": 0.4756450599765392,
+        "support_ratio_max": 0.48825065274151436,
+        "cv_feasible": true,
+        "fit_seconds": 0.10407450000093377,
+        "evaluation_seconds": 0.16760149999936402,
+        "fold_1_accuracy": 0.9895833333333334,
+        "fold_2_accuracy": 0.9791666666666666,
+        "fold_3_accuracy": 0.9825783972125436,
+        "fold_4_accuracy": 0.975609756097561,
+        "fold_5_accuracy": 0.9860627177700348,
+        "fold_1_support_ratio": 0.47084421235857266,
+        "fold_2_support_ratio": 0.48825065274151436,
+        "fold_3_support_ratio": 0.4765217391304348,
+        "fold_4_support_ratio": 0.4678260869565217,
+        "fold_5_support_ratio": 0.4747826086956522
+      },
+      "refit_attempts": [
+        {
+          "trial": 19,
+          "support_ratio": 0.4328462073764788,
+          "feasible": true,
+          "fit_seconds": 0.04700749999938125
+        }
+      ]
+    }
+  ],
+  "sensitivity_cv_accuracy_mean": 0.982367079623177,
+  "sensitivity_cv_accuracy_std": 0.0008682803269197978,
+  "selected": {
+    "method": "random",
+    "seed": 42,
+    "trial": 27,
+    "C": 4.578657964048661,
+    "gamma": 0.004760159250588598,
+    "class_weight": "balanced",
+    "cv_accuracy_mean": 0.9832946186604723,
+    "cv_accuracy_std": 0.004076707443579483,
+    "support_ratio_mean": 0.4507659590570251,
+    "support_ratio_max": 0.45652173913043476,
+    "cv_feasible": true,
+    "fit_seconds": 0.30560630000036326,
+    "evaluation_seconds": 0.49821200000042154,
+    "fold_1_accuracy": 0.9861111111111112,
+    "fold_2_accuracy": 0.9861111111111112,
+    "fold_3_accuracy": 0.9825783972125436,
+    "fold_4_accuracy": 0.975609756097561,
+    "fold_5_accuracy": 0.9860627177700348,
+    "fold_1_support_ratio": 0.44995648389904264,
+    "fold_2_support_ratio": 0.45430809399477806,
+    "fold_3_support_ratio": 0.45652173913043476,
+    "fold_4_support_ratio": 0.44173913043478263,
+    "fold_5_support_ratio": 0.45130434782608697
+  },
+  "test": {
+    "baseline": {
+      "accuracy": 0.975,
+      "f1_macro": 0.9748467821381158,
+      "support_count": 746,
+      "support_ratio": 0.5191370911621433,
+      "feasible": true,
+      "fit_seconds": 0.09252939999896626,
+      "predict_seconds": 0.028484099999332102,
+      "confusion_matrix": [
+        [
+          36,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          35,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          37,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          35,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          37,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          36,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          32,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          33
+        ]
+      ]
+    },
+    "grid": {
+      "accuracy": 0.9805555555555555,
+      "f1_macro": 0.9803735014039654,
+      "support_count": 665,
+      "support_ratio": 0.4627696590118302,
+      "feasible": true,
+      "fit_seconds": 0.06465889999890351,
+      "predict_seconds": 0.03126380000139761,
+      "confusion_matrix": [
+        [
+          36,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          35,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          37,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          35,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          37,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          36,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          36,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          32,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          34
+        ]
+      ]
+    },
+    "random": {
+      "accuracy": 0.9805555555555555,
+      "f1_macro": 0.9803719793339504,
+      "support_count": 580,
+      "support_ratio": 0.4036186499652053,
+      "feasible": true,
+      "fit_seconds": 0.07135089999974298,
+      "predict_seconds": 0.0267664999992121,
+      "confusion_matrix": [
+        [
+          36,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          35,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          37,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          35,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          37,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          36,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          36,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          34
+        ]
+      ]
+    },
+    "selected": {
+      "accuracy": 0.9805555555555555,
+      "f1_macro": 0.9803719793339504,
+      "support_count": 580,
+      "support_ratio": 0.4036186499652053,
+      "feasible": true,
+      "fit_seconds": 0.07135089999974298,
+      "predict_seconds": 0.0267664999992121,
+      "confusion_matrix": [
+        [
+          36,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          35,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          37,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          35,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          37,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          36,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          36,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          34
+        ]
+      ]
+    }
+  }
+}
